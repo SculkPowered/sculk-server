@@ -2,7 +2,7 @@
 netty = "4.2.22.Final"
 adventure = "4.24.0"
 log4j = "2.26.1"
-jline = "3.30.6"
+jline = "3.30.17"
 junit = "5.14.5"
 
 [plugins]
