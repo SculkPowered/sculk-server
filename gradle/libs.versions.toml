@@ -2,7 +2,7 @@
 netty = "4.2.22.Final"
 adventure = "4.24.0"
 log4j = "2.26.1"
-jline = "3.30.6"
+jline = "4.7.1"
 junit = "5.14.5"
 
 [plugins]
@@ -28,7 +28,6 @@ log4j-jul = { group = "org.apache.logging.log4j", name = "log4j-jul", version.re
 log4j-slf4j = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl", version.ref = "log4j" }
 
 jline = { group = "org.jline", name = "jline-reader", version.ref = "jline" }
-jansi = { group = "org.jline", name = "jansi", version.ref = "jline" }
 
 slf4j = "org.slf4j:slf4j-api:2.0.20"
 fastutil = "it.unimi.dsi:fastutil-core:8.5.19"

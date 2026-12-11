@@ -14,9 +14,7 @@ dependencies {
     implementation(variantOf(libs.netty.transport.epoll) { classifier("linux-x86_64") })
     implementation(variantOf(libs.netty.transport.epoll) { classifier("linux-aarch_64") })
 
-    // terminal
     implementation(libs.jline)
-    runtimeOnly(libs.jansi)
 
     implementation(libs.bundles.log4j)
     implementation(libs.fastutil)
