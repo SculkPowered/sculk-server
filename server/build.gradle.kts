@@ -56,6 +56,11 @@ tasks {
 
     shadowJar {
         archiveFileName.set("sculk-server.jar")
+
+        filesMatching("META-INF/org/apache/logging/log4j/core/config/plugins/**") {
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+
         transform(Log4j2PluginsCacheFileTransformer::class.java)
 
         // exclude some things we don't need to save space
