@@ -6,7 +6,7 @@ jline = "3.30.6"
 junit = "5.14.5"
 
 [plugins]
-shadow = { id = "com.gradleup.shadow", version = "9.3.1" }
+shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 
 [libraries]
 netty-codec = { group = "io.netty", name = "netty-codec", version.ref = "netty" }
