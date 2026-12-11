@@ -43,7 +43,7 @@ tasks {
         val options = options as StandardJavadocDocletOptions
         options.addStringOption("Xdoclint:none", "-quiet")
         options.links = listOf(
-            "https://docs.oracle.com/en/java/javase/17/docs/api/",
+            "https://docs.oracle.com/en/java/javase/25/docs/api/",
             "https://jd.advntr.dev/api/${libs.versions.adventure.get()}/",
             "https://jd.advntr.dev/key/${libs.versions.adventure.get()}/",
             "https://jd.advntr.dev/nbt/${libs.versions.adventure.get()}/",
