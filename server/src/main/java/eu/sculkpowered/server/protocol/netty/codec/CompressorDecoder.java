@@ -1,18 +1,18 @@
 package eu.sculkpowered.server.protocol.netty.codec;
 
-import com.velocitypowered.natives.compression.VelocityCompressor;
-import com.velocitypowered.natives.util.MoreByteBufUtils;
 import eu.sculkpowered.server.protocol.packet.VarInt;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToMessageDecoder;
+import io.papermc.crumple.CrumpleBuffers;
+import io.papermc.crumple.compression.CrumpleCompressor;
 import java.util.List;
 
 public final class CompressorDecoder extends MessageToMessageDecoder<ByteBuf> {
 
-  private final VelocityCompressor compressor;
+  private final CrumpleCompressor compressor;
 
-  public CompressorDecoder(final VelocityCompressor compressor) {
+  public CompressorDecoder(final CrumpleCompressor compressor) {
     this.compressor = compressor;
   }
 
@@ -24,8 +24,8 @@ public final class CompressorDecoder extends MessageToMessageDecoder<ByteBuf> {
       return;
     }
 
-    final var compatible = MoreByteBufUtils.ensureCompatible(ctx.alloc(), this.compressor, buf);
-    final var uncompressed = MoreByteBufUtils.preferredBuffer(ctx.alloc(), this.compressor, size);
+    final var compatible = CrumpleBuffers.ensureCompatible(ctx.alloc(), this.compressor, buf);
+    final var uncompressed = CrumpleBuffers.preferredBuffer(ctx.alloc(), this.compressor, size);
     try {
       this.compressor.inflate(compatible, uncompressed, size);
       out.add(uncompressed);

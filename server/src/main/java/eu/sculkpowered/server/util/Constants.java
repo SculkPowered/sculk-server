@@ -1,7 +1,6 @@
 package eu.sculkpowered.server.util;
 
-import com.velocitypowered.natives.encryption.JavaVelocityCipher;
-import com.velocitypowered.natives.util.Natives;
+import io.papermc.crumple.Crumple;
 
 public final class Constants {
 
@@ -16,5 +15,5 @@ public final class Constants {
   public static final String COMPRESSOR_DECODER = "compressor-decoder";
   public static final String COMPRESSOR_ENCODER = "compressor-encoder";
   public static final String HANDLER = "handler";
-  public static final boolean IS_JAVA_CIPHER = Natives.cipher.get() == JavaVelocityCipher.FACTORY;
+  public static final boolean IS_JAVA_CIPHER = !Crumple.cipher().isNative();
 }

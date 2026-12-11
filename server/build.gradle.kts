@@ -21,7 +21,7 @@ dependencies {
     implementation(libs.bundles.log4j)
     implementation(libs.fastutil)
 
-    implementation(libs.velocity.native)
+    implementation(libs.crumple)
     implementation(libs.zstd)
 
     testImplementation(libs.junit.jupiter)
@@ -30,7 +30,9 @@ dependencies {
 }
 
 repositories {
-    maven("https://repo.papermc.io/repository/maven-public/") // for velocity-native
+    maven("https://repo.papermc.io/repository/maven-snapshots/") {
+        content { includeGroup("io.papermc.crumple") }
+    }
 }
 
 tasks {

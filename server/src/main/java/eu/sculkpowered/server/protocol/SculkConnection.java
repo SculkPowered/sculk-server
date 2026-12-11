@@ -10,7 +10,6 @@ import static eu.sculkpowered.server.util.Constants.MINECRAFT_DECODER;
 import static eu.sculkpowered.server.util.Constants.MINECRAFT_ENCODER;
 
 import com.mojang.brigadier.tree.RootCommandNode;
-import com.velocitypowered.natives.util.Natives;
 import eu.sculkpowered.server.entity.player.GameProfile;
 import eu.sculkpowered.server.MinecraftConfig;
 import eu.sculkpowered.server.SculkServer;
@@ -58,6 +57,7 @@ import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.util.ReferenceCountUtil;
+import io.papermc.crumple.Crumple;
 import java.net.SocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
@@ -370,19 +370,19 @@ public final class SculkConnection extends ChannelInboundHandlerAdapter implemen
   public void enableEncryption(final byte[] secret) {
     final var secretKey = new SecretKeySpec(secret, "AES");
     try {
-      final var cipherFactory = Natives.cipher.get();
+      final var cipherFactory = Crumple.cipher().factory();
       this.channel.pipeline()
           .addBefore(FRAME_DECODER, CIPHER_DECODER,
-              new CipherDecoder(cipherFactory.forDecryption(secretKey)))
+              new CipherDecoder(cipherFactory.forDecryption(secretKey, secretKey.getEncoded())))
           .addBefore(FRAME_ENCODER, CIPHER_ENCODER,
-              new CipherEncoder(cipherFactory.forEncryption(secretKey)));
+              new CipherEncoder(cipherFactory.forEncryption(secretKey, secretKey.getEncoded())));
     } catch (GeneralSecurityException e) {
       throw new RuntimeException(e);
     }
   }
 
   private void addCompressionHandler() {
-    final var compressor = Natives.compress.get()
+    final var compressor = Crumple.compress().factory()
         .create(this.server.config().compressionLevel());
 
     this.channel.pipeline().remove(FRAME_ENCODER);

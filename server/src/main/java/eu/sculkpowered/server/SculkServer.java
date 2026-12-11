@@ -2,7 +2,6 @@ package eu.sculkpowered.server;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.velocitypowered.natives.util.Natives;
 import eu.sculkpowered.server.attribute.AttributeRegistry;
 import eu.sculkpowered.server.command.CommandSource;
 import eu.sculkpowered.server.command.SculkCommandHandler;
@@ -61,6 +60,8 @@ import eu.sculkpowered.server.world.chunk.loader.ChunkLoader;
 import eu.sculkpowered.server.world.chunk.loader.DefaultChunkLoader;
 import eu.sculkpowered.server.world.dimension.Dimension;
 import io.netty.channel.epoll.Epoll;
+import io.papermc.crumple.Crumple;
+import io.papermc.crumple.CrumpleOptions;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.io.IOException;
@@ -156,9 +157,10 @@ public final class SculkServer implements Server {
       }
     }
 
+    Crumple.load(CrumpleOptions.defaults());
+
     LOGGER.info("Connections will use {} channels, {} compression, {} ciphers",
-        Epoll.isAvailable() ? "epoll" : "nio", Natives.compress.getLoadedVariant(),
-        Natives.cipher.getLoadedVariant());
+        Epoll.isAvailable() ? "epoll" : "nio", Crumple.compress().name(), Crumple.cipher().name());
 
     this.pluginHandler = new SculkPluginHandler(this);
     this.eventHandler = new SculkEventHandler();

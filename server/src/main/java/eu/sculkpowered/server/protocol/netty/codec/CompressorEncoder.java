@@ -2,20 +2,20 @@ package eu.sculkpowered.server.protocol.netty.codec;
 
 import static eu.sculkpowered.server.util.Constants.IS_JAVA_CIPHER;
 
-import com.velocitypowered.natives.compression.VelocityCompressor;
-import com.velocitypowered.natives.util.MoreByteBufUtils;
 import eu.sculkpowered.server.MinecraftConfig;
 import eu.sculkpowered.server.protocol.packet.VarInt;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToByteEncoder;
+import io.papermc.crumple.CrumpleBuffers;
+import io.papermc.crumple.compression.CrumpleCompressor;
 
 public final class CompressorEncoder extends MessageToByteEncoder<ByteBuf> {
 
-  private final VelocityCompressor compressor;
+  private final CrumpleCompressor compressor;
   private final int threshold;
 
-  public CompressorEncoder(final VelocityCompressor compressor, final MinecraftConfig config) {
+  public CompressorEncoder(final CrumpleCompressor compressor, final MinecraftConfig config) {
     this.compressor = compressor;
     this.threshold = config.compressionThreshold();
   }
@@ -30,7 +30,7 @@ public final class CompressorEncoder extends MessageToByteEncoder<ByteBuf> {
     } else {
       out.writeMedium(8421376);
       VarInt.write(out, size);
-      final var compatible = MoreByteBufUtils.ensureCompatible(ctx.alloc(), this.compressor, buf);
+      final var compatible = CrumpleBuffers.ensureCompatible(ctx.alloc(), this.compressor, buf);
       try {
         this.compressor.deflate(compatible, out);
       } finally {
@@ -54,7 +54,7 @@ public final class CompressorEncoder extends MessageToByteEncoder<ByteBuf> {
           : ctx.alloc().directBuffer(size);
     } else {
       size += 2 + VarInt.length(size);
-      return MoreByteBufUtils.preferredBuffer(ctx.alloc(), this.compressor, size);
+      return CrumpleBuffers.preferredBuffer(ctx.alloc(), this.compressor, size);
     }
   }
 
