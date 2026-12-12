@@ -124,7 +124,7 @@ public final class DataComponentTypeRegistry {
         final var enchantments = new HashMap<Enchantment, Integer>(levels.size());
         for (final var enchantment : levels) {
           enchantments.put(Registries.enchantments().get(enchantment.getKey()),
-              ((IntBinaryTag) enchantment).intValue());
+              ((IntBinaryTag) enchantment.getValue()).intValue());
         }
         return new ItemEnchantments(enchantments, compound
             .getBoolean(tooltipKey, true));

@@ -1,6 +1,6 @@
 [versions]
 netty = "4.2.22.Final"
-adventure = "4.24.0"
+adventure = "5.2.0"
 log4j = "2.26.1"
 jline = "4.7.1"
 junit = "6.1.3"
