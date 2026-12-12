@@ -16,6 +16,7 @@ public final class DamageTypeRegistry {
     registry.register(DamageType.DRAGON_BREATH);
     registry.register(DamageType.DROWN);
     registry.register(DamageType.DRY_OUT);
+    registry.register(DamageType.ENDER_PEARL);
     registry.register(DamageType.EXPLOSION);
     registry.register(DamageType.FALL);
     registry.register(DamageType.FALLING_ANVIL);
@@ -33,6 +34,7 @@ public final class DamageTypeRegistry {
     registry.register(DamageType.IN_WALL);
     registry.register(DamageType.LAVA);
     registry.register(DamageType.LIGHTNING_BOLT);
+    registry.register(DamageType.MACE_SMASH);
     registry.register(DamageType.MAGIC);
     registry.register(DamageType.MOB_ATTACK);
     registry.register(DamageType.MOB_ATTACK_NO_AGGRO);
@@ -43,10 +45,12 @@ public final class DamageTypeRegistry {
     registry.register(DamageType.PLAYER_ATTACK);
     registry.register(DamageType.PLAYER_EXPLOSION);
     registry.register(DamageType.SONIC_BOOM);
+    registry.register(DamageType.SPEAR);
     registry.register(DamageType.SPIT);
     registry.register(DamageType.STALAGMITE);
     registry.register(DamageType.STARVE);
     registry.register(DamageType.STING);
+    registry.register(DamageType.SULFUR_CUBE_HOT);
     registry.register(DamageType.SWEET_BERRY_BUSH);
     registry.register(DamageType.THORNS);
     registry.register(DamageType.THROWN);

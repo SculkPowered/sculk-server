@@ -3,14 +3,14 @@ package eu.sculkpowered.server.entity;
 import eu.sculkpowered.server.SculkServer;
 import org.jetbrains.annotations.NotNull;
 
-public final class SculkPotion extends AbstractEntity implements Potion {
+public final class SculkNautilus extends AbstractTameableAnimal implements Nautilus {
 
-  public SculkPotion(final SculkServer server) {
+  public SculkNautilus(final SculkServer server) {
     super(server);
   }
 
   @Override
   public @NotNull EntityType type() {
-    return EntityType.POTION;
+    return EntityType.NAUTILUS;
   }
 }

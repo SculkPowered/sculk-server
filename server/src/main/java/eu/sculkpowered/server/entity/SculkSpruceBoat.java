@@ -3,14 +3,14 @@ package eu.sculkpowered.server.entity;
 import eu.sculkpowered.server.SculkServer;
 import org.jetbrains.annotations.NotNull;
 
-public class SculkBoat extends AbstractEntity implements Boat {
+public final class SculkSpruceBoat extends AbstractEntity implements SpruceBoat {
 
-  public SculkBoat(final SculkServer server) {
+  public SculkSpruceBoat(final SculkServer server) {
     super(server);
   }
 
   @Override
   public @NotNull EntityType type() {
-    return EntityType.BOAT;
+    return EntityType.SPRUCE_BOAT;
   }
 }

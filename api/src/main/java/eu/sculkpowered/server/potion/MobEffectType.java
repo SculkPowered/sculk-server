@@ -52,6 +52,8 @@ public enum MobEffectType implements Registry.Entry {
   WEAVING("weaving"),
   OOZING("oozing"),
   INFESTED("infested"),
+  BREATH_OF_THE_NAUTILUS("breath_of_the_nautilus"),
+  FREEZING("freezing"),
   // END
   ;
 
