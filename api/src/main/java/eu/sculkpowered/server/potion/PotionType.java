@@ -59,6 +59,8 @@ public enum PotionType implements Registry.Entry {
   WEAVING("weaving"),
   OOZING("oozing"),
   INFESTED("infested"),
+  FREEZING("freezing"),
+  LONG_FREEZING("long_freezing"),
   // END
   ;
 

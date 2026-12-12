@@ -18,6 +18,7 @@ public final class DamageType implements Entry {
   public static final DamageType DRAGON_BREATH = builder(Key.key(MINECRAFT_NAMESPACE, "dragon_breath")).exhaustion(0.0).messageId("dragonBreath").scaling("when_caused_by_living_non_player").build();
   public static final DamageType DROWN = builder(Key.key(MINECRAFT_NAMESPACE, "drown")).exhaustion(0.0).effects("drowning").messageId("drown").scaling("when_caused_by_living_non_player").build();
   public static final DamageType DRY_OUT = builder(Key.key(MINECRAFT_NAMESPACE, "dry_out")).exhaustion(0.1).messageId("dryout").scaling("when_caused_by_living_non_player").build();
+  public static final DamageType ENDER_PEARL = builder(Key.key(MINECRAFT_NAMESPACE, "ender_pearl")).exhaustion(0.0).messageId("fall").scaling("when_caused_by_living_non_player").deathMessageType("fall_variants").build();
   public static final DamageType EXPLOSION = builder(Key.key(MINECRAFT_NAMESPACE, "explosion")).exhaustion(0.1).messageId("explosion").scaling("always").build();
   public static final DamageType FALL = builder(Key.key(MINECRAFT_NAMESPACE, "fall")).exhaustion(0.0).messageId("fall").scaling("when_caused_by_living_non_player").deathMessageType("fall_variants").build();
   public static final DamageType FALLING_ANVIL = builder(Key.key(MINECRAFT_NAMESPACE, "falling_anvil")).exhaustion(0.1).messageId("anvil").scaling("when_caused_by_living_non_player").build();
@@ -35,6 +36,7 @@ public final class DamageType implements Entry {
   public static final DamageType IN_WALL = builder(Key.key(MINECRAFT_NAMESPACE, "in_wall")).exhaustion(0.0).messageId("inWall").scaling("when_caused_by_living_non_player").build();
   public static final DamageType LAVA = builder(Key.key(MINECRAFT_NAMESPACE, "lava")).exhaustion(0.1).effects("burning").messageId("lava").scaling("when_caused_by_living_non_player").build();
   public static final DamageType LIGHTNING_BOLT = builder(Key.key(MINECRAFT_NAMESPACE, "lightning_bolt")).exhaustion(0.1).messageId("lightningBolt").scaling("when_caused_by_living_non_player").build();
+  public static final DamageType MACE_SMASH = builder(Key.key(MINECRAFT_NAMESPACE, "mace_smash")).exhaustion(0.1).messageId("mace_smash").scaling("when_caused_by_living_non_player").build();
   public static final DamageType MAGIC = builder(Key.key(MINECRAFT_NAMESPACE, "magic")).exhaustion(0.0).messageId("magic").scaling("when_caused_by_living_non_player").build();
   public static final DamageType MOB_ATTACK = builder(Key.key(MINECRAFT_NAMESPACE, "mob_attack")).exhaustion(0.1).messageId("mob").scaling("when_caused_by_living_non_player").build();
   public static final DamageType MOB_ATTACK_NO_AGGRO = builder(Key.key(MINECRAFT_NAMESPACE, "mob_attack_no_aggro")).exhaustion(0.1).messageId("mob").scaling("when_caused_by_living_non_player").build();
@@ -45,10 +47,12 @@ public final class DamageType implements Entry {
   public static final DamageType PLAYER_ATTACK = builder(Key.key(MINECRAFT_NAMESPACE, "player_attack")).exhaustion(0.1).messageId("player").scaling("when_caused_by_living_non_player").build();
   public static final DamageType PLAYER_EXPLOSION = builder(Key.key(MINECRAFT_NAMESPACE, "player_explosion")).exhaustion(0.1).messageId("explosion.player").scaling("always").build();
   public static final DamageType SONIC_BOOM = builder(Key.key(MINECRAFT_NAMESPACE, "sonic_boom")).exhaustion(0.0).messageId("sonic_boom").scaling("always").build();
+  public static final DamageType SPEAR = builder(Key.key(MINECRAFT_NAMESPACE, "spear")).exhaustion(0.1).messageId("spear").scaling("when_caused_by_living_non_player").build();
   public static final DamageType SPIT = builder(Key.key(MINECRAFT_NAMESPACE, "spit")).exhaustion(0.1).messageId("mob").scaling("when_caused_by_living_non_player").build();
   public static final DamageType STALAGMITE = builder(Key.key(MINECRAFT_NAMESPACE, "stalagmite")).exhaustion(0.0).messageId("stalagmite").scaling("when_caused_by_living_non_player").build();
   public static final DamageType STARVE = builder(Key.key(MINECRAFT_NAMESPACE, "starve")).exhaustion(0.0).messageId("starve").scaling("when_caused_by_living_non_player").build();
   public static final DamageType STING = builder(Key.key(MINECRAFT_NAMESPACE, "sting")).exhaustion(0.1).messageId("sting").scaling("when_caused_by_living_non_player").build();
+  public static final DamageType SULFUR_CUBE_HOT = builder(Key.key(MINECRAFT_NAMESPACE, "sulfur_cube_hot")).exhaustion(0.1).effects("burning").messageId("sulfurCubeHot").scaling("when_caused_by_living_non_player").build();
   public static final DamageType SWEET_BERRY_BUSH = builder(Key.key(MINECRAFT_NAMESPACE, "sweet_berry_bush")).exhaustion(0.1).effects("poking").messageId("sweetBerryBush").scaling("when_caused_by_living_non_player").build();
   public static final DamageType THORNS = builder(Key.key(MINECRAFT_NAMESPACE, "thorns")).exhaustion(0.1).effects("thorns").messageId("thorns").scaling("when_caused_by_living_non_player").build();
   public static final DamageType THROWN = builder(Key.key(MINECRAFT_NAMESPACE, "thrown")).exhaustion(0.1).messageId("thrown").scaling("when_caused_by_living_non_player").build();
