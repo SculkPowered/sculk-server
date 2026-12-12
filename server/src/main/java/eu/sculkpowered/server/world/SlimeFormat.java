@@ -152,7 +152,7 @@ public final class SlimeFormat {
       final var id = entityCompound.getString("id");
       try {
         final var clazz = (Class<? extends Entity>) Class.forName(
-            "io.github.sculkpowered.server.entity." + keyToName(id));
+            "eu.sculkpowered.server.entity." + keyToName(id));
         final var entity = server.createEntity(clazz);
         final var pos = entityCompound.getList("Pos");
         final var rotation = entityCompound.getList("Rotation");

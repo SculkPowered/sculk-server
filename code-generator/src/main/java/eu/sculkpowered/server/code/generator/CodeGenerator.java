@@ -68,7 +68,7 @@ final class CodeGenerator extends Generator {
         final var name = Util.snakeToCamelCase(Util.keyToValue(key));
         final var entityTypePath = entityPath.resolve(name + ".java");
         if (Files.notExists(entityTypePath)) {
-          new ClassCreator(entityTypePath, "io.github.sculkpowered.server.entity", name)
+          new ClassCreator(entityTypePath, "eu.sculkpowered.server.entity", name)
               .type(ClassCreator.Type.PROTECTED)
               .addition("extends Entity")
               .create();
