@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="warn" shutdownHook="disable">
   <Appenders>
-    <TerminalAppender name="Console">
-      <PatternLayout pattern="[%d{HH:mm:ss} %level]: %msg%n%xEx"/>
-    </TerminalAppender>
+    <PearlConsole name="Console">
+      <PatternLayout pattern="%pearlHighlight{[%d{HH:mm:ss} %level]: %msg%n%xEx}"/>
+    </PearlConsole>
     <RollingRandomAccessFile name="File" fileName="logs/latest.log"
       filePattern="logs/%d{yyyy-MM-dd}-%i.log.gz">
-      <PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level]: %msg%n"/>
+      <PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level]: %pearlStripAnsi{%msg%}n"/>
       <Policies>
         <TimeBasedTriggeringPolicy/>
         <OnStartupTriggeringPolicy/>

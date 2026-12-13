@@ -2,7 +2,6 @@
 netty = "4.2.22.Final"
 adventure = "4.24.0"
 log4j = "2.26.1"
-jline = "4.7.1"
 junit = "6.1.3"
 
 [plugins]
@@ -27,7 +26,8 @@ log4j-iostreams = { group = "org.apache.logging.log4j", name = "log4j-iostreams"
 log4j-jul = { group = "org.apache.logging.log4j", name = "log4j-jul", version.ref = "log4j" }
 log4j-slf4j = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl", version.ref = "log4j" }
 
-jline = { group = "org.jline", name = "jline-reader", version.ref = "jline" }
+jline = "org.jline:jline-terminal-ffm:4.7.1"
+pearl = "io.papermc.pearl:pearl-console-log4j:0.0.2"
 
 slf4j = "org.slf4j:slf4j-api:2.0.20"
 fastutil = "it.unimi.dsi:fastutil-core:8.5.19"

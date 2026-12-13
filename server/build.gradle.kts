@@ -8,13 +8,13 @@ plugins {
 
 dependencies {
     implementation(project(":api"))
-    implementation(project(":server:appender"))
 
     implementation(libs.bundles.netty)
     implementation(variantOf(libs.netty.transport.epoll) { classifier("linux-x86_64") })
     implementation(variantOf(libs.netty.transport.epoll) { classifier("linux-aarch_64") })
 
-    implementation(libs.jline)
+    runtimeOnly(libs.jline)
+    implementation(libs.pearl)
 
     implementation(libs.bundles.log4j)
     implementation(libs.fastutil)
@@ -28,6 +28,9 @@ dependencies {
 }
 
 repositories {
+    maven("https://repo.papermc.io/repository/maven-public/") {
+        content { includeGroup("io.papermc.pearl") }
+    }
     maven("https://repo.papermc.io/repository/maven-snapshots/") {
         content { includeGroup("io.papermc.crumple") }
     }

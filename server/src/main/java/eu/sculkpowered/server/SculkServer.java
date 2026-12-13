@@ -48,7 +48,7 @@ import eu.sculkpowered.server.scoreboard.NumberFormat;
 import eu.sculkpowered.server.scoreboard.Scoreboard;
 import eu.sculkpowered.server.scoreboard.SculkScoreboard;
 import eu.sculkpowered.server.team.SculkTeamHandler;
-import eu.sculkpowered.server.terminal.SimpleTerminal;
+import eu.sculkpowered.server.console.SculkConsole;
 import eu.sculkpowered.server.world.SculkWorld;
 import eu.sculkpowered.server.world.SlimeFormat;
 import eu.sculkpowered.server.world.World;
@@ -62,6 +62,7 @@ import eu.sculkpowered.server.world.dimension.Dimension;
 import io.netty.channel.epoll.Epoll;
 import io.papermc.crumple.Crumple;
 import io.papermc.crumple.CrumpleOptions;
+import io.papermc.pearl.console.log4j.ConsoleShutdown;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.io.IOException;
@@ -127,7 +128,7 @@ public final class SculkServer implements Server {
   private final Map<UUID, SculkPlayer> players = new ConcurrentHashMap<>();
   private final Int2ObjectMap<AbstractEntity> entities = new Int2ObjectOpenHashMap<>();
   private final Map<String, SculkWorld> worlds = new ConcurrentHashMap<>();
-  private final SimpleTerminal terminal;
+  private final SculkConsole console;
   private final SculkPluginHandler pluginHandler;
   private final SculkEventHandler eventHandler;
   private final SculkCommandHandler commandHandler;
@@ -139,8 +140,8 @@ public final class SculkServer implements Server {
 
   SculkServer() {
     final var startTime = System.currentTimeMillis();
-    this.terminal = new SimpleTerminal(this);
-    this.terminal.setupStreams();
+    this.console = new SculkConsole(this);
+    this.console.setupStreams();
     final var packge = this.getClass().getPackage();
     LOGGER.info("Booting up {} {}...", packge.getImplementationTitle(),
         packge.getImplementationVersion());
@@ -181,16 +182,13 @@ public final class SculkServer implements Server {
     LOGGER.info("Done ({}s)!", DECIMAL_FORMAT
         .format((System.currentTimeMillis() - startTime) / 1000D));
 
-    Runtime.getRuntime().addShutdownHook(
-        new Thread(() -> this.shutdown(false), "Sculk Shutdown Thread"));
-
     if (this.configuration.compressionThreshold() != -1) {
       SculkConnection.COMPRESSION_PACKET = new LoginCompressionPacket(
           this.configuration.compressionThreshold());
     }
 
     this.worker.start();
-    this.terminal.start();
+    this.console.start();
   }
 
   public void shutdown(final boolean runtime) {
@@ -199,6 +197,7 @@ public final class SculkServer implements Server {
     }
 
     final Runnable runnable = () -> {
+      this.console.stopping();
       LOGGER.info("Shutting down...");
       var timedOut = false;
       try {
@@ -252,7 +251,7 @@ public final class SculkServer implements Server {
         LOGGER.error("Something took over 10 seconds to shutdown.");
       }
 
-      LogManager.shutdown(false);
+      ConsoleShutdown.shutdown();
 
       if (runtime) {
         System.exit(0);
@@ -410,7 +409,7 @@ public final class SculkServer implements Server {
 
   @Override
   public @NotNull CommandSource consoleCommandSource() {
-    return this.terminal;
+    return this.console;
   }
 
   @Override
