@@ -29,10 +29,10 @@ dependencies {
 
 repositories {
     maven("https://repo.papermc.io/repository/maven-public/") {
-        content { includeGroup("io.papermc.pearl") }
-    }
-    maven("https://repo.papermc.io/repository/maven-snapshots/") {
-        content { includeGroup("io.papermc.crumple") }
+        content {
+            includeGroup("io.papermc.pearl")
+            includeGroup("io.papermc.crumple")
+        }
     }
 }
 
